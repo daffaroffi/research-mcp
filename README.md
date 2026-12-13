@@ -33,6 +33,19 @@ hasilnya `unavailable` + `sinta_rank: null`.
 - **Cache respons + koneksi keep-alive** (SQLite) supaya query berulang nyaris gratis.
 - **SQLite + FTS5** untuk perpustakaan lokal, jadi pencarian ulang tidak menyentuh jaringan.
 
+## Testing
+
+```bash
+export IAR_DATA_DIR="$PWD/.iar-data"     # folder tulis-saja untuk DB & cache
+pip install -e . pytest
+python -m pytest -q tests/test_unit.py tests/test_config_unit.py tests/test_http_unit.py \
+  tests/test_security_edges.py tests/test_pdf_unit.py tests/test_db_unit.py
+```
+
+Semua test offline: tidak menyentuh jaringan dan tidak butuh API key.
+`tests/e2e_smoke.py` memanggil API hidup (GARUDA/OpenAlex), jadi dijalankan
+terpisah. Lihat [docs/TESTING.md](docs/TESTING.md).
+
 ## Instalasi
 
 ```bash
