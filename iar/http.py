@@ -215,3 +215,11 @@ def cache_stats() -> dict[str, Any]:
     n, size = db.execute("SELECT COUNT(*), COALESCE(SUM(LENGTH(body)),0) FROM http_cache").fetchone()
     return {"entries": n, "bytes": size, "path": str(cfg.HTTP_CACHE_PATH),
             "enabled": cfg.HTTP_CACHE_ENABLED}
+
+
+def cache_clear() -> int:
+    """Delete every cached HTTP response; returns the number of rows removed."""
+    db = _cache()
+    cur = db.execute("DELETE FROM http_cache")
+    db.commit()
+    return cur.rowcount
