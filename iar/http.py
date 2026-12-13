@@ -71,6 +71,8 @@ def cache_get(key: str, ttl: int) -> dict | None:
 def cache_put(key: str, url: str, status: int, headers: dict, body: bytes) -> None:
     if not cfg.HTTP_CACHE_ENABLED:
         return
+    if len(body) > cfg.HTTP_CACHE_MAX_BODY:
+        return
     db = _cache()
     db.execute("INSERT OR REPLACE INTO http_cache VALUES(?,?,?,?,?,?)",
                (key, url, status, json.dumps(headers), body, time.time()))

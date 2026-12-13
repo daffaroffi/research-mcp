@@ -33,6 +33,7 @@ SINTA_AUTO_PROXY = os.environ.get("IAR_SINTA_AUTO_PROXY", "").strip() in ("1", "
 HTTP_CACHE_ENABLED = os.environ.get("IAR_HTTP_CACHE", "1").strip() not in ("0", "false", "no")
 HTTP_CACHE_PATH = os.environ.get("IAR_HTTP_CACHE_PATH", str(CACHE_DIR / "http.db"))
 HTTP_CACHE_TTL = int(os.environ.get("IAR_HTTP_CACHE_TTL", str(15 * 60)))
+HTTP_CACHE_MAX_BODY = int(os.environ.get("IAR_HTTP_CACHE_MAX_BYTES", str(4 * 1024 * 1024)))
 
 MAX_PDF_BYTES = int(os.environ.get("IAR_MAX_PDF_BYTES", str(50 * 1024 * 1024)))
 HTTP_TIMEOUT = float(os.environ.get("IAR_HTTP_TIMEOUT", "30"))
