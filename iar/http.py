@@ -240,3 +240,17 @@ def parse_retry_after(value: str | None, default: float = 2.0) -> float:
         return max(0.0, when.timestamp() - time.time())
     except (TypeError, ValueError):
         return default
+
+
+def cache_prune(max_entries: int) -> int:
+    """Keep only the ``max_entries`` newest rows; returns rows removed."""
+    if max_entries < 1:
+        max_entries = 1
+    db = _cache()
+    cur = db.execute(
+        "DELETE FROM http_cache WHERE k NOT IN ("
+        "SELECT k FROM http_cache ORDER BY t DESC LIMIT ?)",
+        (max_entries,),
+    )
+    db.commit()
+    return cur.rowcount
