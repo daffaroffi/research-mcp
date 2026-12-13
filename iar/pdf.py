@@ -11,6 +11,7 @@ import httpx
 from . import config as cfg
 from . import http as h
 from .db import db
+from .fileio import atomic_write_text
 from .security import safe_filename, stream_download, validate_url
 
 
@@ -107,7 +108,7 @@ def extract_pages(pdf_id: int, method: str = "pymupdf") -> dict[str, Any]:
         rows = conn.execute(
             "SELECT page_number, text FROM extracted_pages WHERE pdf_id=? ORDER BY page_number", (pdf_id,)
         ).fetchall()
-    txt_out.write_text("\n".join(f"=== [hal {r['page_number']}] ===\n{r['text']}" for r in rows), encoding="utf-8")
+    atomic_write_text(txt_out, "\n".join(f"=== [hal {r['page_number']}] ===\n{r['text']}" for r in rows))
     total_chars = sum(p["chars"] for p in pages)
     return {"status": "ok" if total_chars > 0 else "kosong", "pdf_id": pdf_id, "pages": n,
             "total_chars": total_chars, "method": used, "text_file": str(txt_out),
