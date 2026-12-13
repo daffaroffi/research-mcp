@@ -153,8 +153,7 @@ async def request(method: str, url: str, *, params: dict | None = None,
                 await asyncio.sleep(min(2 ** attempt, 4))
                 continue
             if r.status_code in RETRY_STATUS and attempt < retries:
-                ra = r.headers.get("retry-after", "")
-                wait = float(ra) if ra.replace(".", "", 1).isdigit() else 2 ** attempt
+                wait = parse_retry_after(r.headers.get("retry-after"), default=float(2 ** attempt))
                 # Kuota habis (Retry-After besar) → jangan tidur 20 s, langsung kembalikan.
                 if wait <= MAX_RETRY_WAIT:
                     await asyncio.sleep(wait)
@@ -223,3 +222,21 @@ def cache_clear() -> int:
     cur = db.execute("DELETE FROM http_cache")
     db.commit()
     return cur.rowcount
+
+
+def parse_retry_after(value: str | None, default: float = 2.0) -> float:
+    """Parse a Retry-After header: seconds or an HTTP-date; else ``default``."""
+    if not value:
+        return default
+    value = value.strip()
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        pass
+    try:
+        from email.utils import parsedate_to_datetime
+
+        when = parsedate_to_datetime(value)
+        return max(0.0, when.timestamp() - time.time())
+    except (TypeError, ValueError):
+        return default
