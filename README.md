@@ -110,6 +110,7 @@ build_literature_review([14,15], "literasi digital mahasiswa")
 | `IAR_SINTA_AUTO_PROXY` | mati | `1` = ambil pool proxy publik otomatis (lihat catatan kebijakan) |
 | `IAR_HTTP_CACHE` | `1` | `0` = mati, selalu hit jaringan |
 | `IAR_HTTP_CACHE_TTL` | `900` | detik, TTL default per host |
+| `IAR_HTTP_CACHE_MAX_BYTES` | `4194304` | body lebih besar dari ini tidak di-cache |
 | `IAR_MAX_RETRY_WAIT` | `3` | detik; `Retry-After` lebih besar → langsung gagal (kuota habis) |
 | `IAR_MAX_PDF_BYTES` | `52428800` | batas ukuran unduhan |
 | `IAR_CONCURRENCY` | `4` | batas unduhan paralel |
