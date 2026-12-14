@@ -274,3 +274,13 @@ def log_job(kind: str, arg: str, status: str, detail: str = "") -> None:
             "INSERT INTO retrieval_jobs(kind, arg, status, detail, finished_at) VALUES (?,?,?,?,CURRENT_TIMESTAMP)",
             (kind, arg, status, detail[:2000]),
         )
+
+
+def stats() -> dict[str, int]:
+    """Return row counts for the main tables (for health/status output)."""
+    counts: dict[str, int] = {}
+    with db() as conn:
+        for table in ("papers", "journals", "authors", "pdf_documents", "extracted_pages"):
+            row = conn.execute(f"SELECT COUNT(*) AS c FROM {table}").fetchone()
+            counts[table] = int(row["c"])
+    return counts
