@@ -1,0 +1,190 @@
+{
+  "branch": "main",
+  "test_cmd": "python -m pytest -q tests/test_unit.py tests/test_config_unit.py tests/test_http_unit.py tests/test_security_edges.py tests/test_pdf_unit.py tests/test_db_unit.py tests/test_http_clear.py tests/test_http_retry_after.py tests/test_fileio.py tests/test_pdf_atomic.py tests/test_http_prune.py tests/test_http_maxbody.py tests/test_http_expiry.py tests/test_http_roundtrip.py tests/test_http_version.py tests/test_db_stats.py tests/test_db_norm.py",
+  "author": {
+    "name": "Muhammad Daffa Roffi",
+    "email": "gopix9262@gmail.com"
+  },
+  "commits": [
+    {
+      "date": "2026-12-13T01:05:00Z",
+      "message": "test: cover config defaults and contact email wiring",
+      "ops": [
+        { "op": "write", "path": "tests/test_config_unit.py", "from": ".seed/files/test_config_unit.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T01:50:00Z",
+      "message": "test: cover HTTP cache keys, per-host TTL and encoding",
+      "ops": [
+        { "op": "write", "path": "tests/test_http_unit.py", "from": ".seed/files/test_http_unit.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T02:30:00Z",
+      "message": "test: cover SSRF guard, safe filenames and traversal",
+      "ops": [
+        { "op": "write", "path": "tests/test_security_edges.py", "from": ".seed/files/test_security_edges.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T03:10:00Z",
+      "message": "test: cover PDF host and slug helpers",
+      "ops": [
+        { "op": "write", "path": "tests/test_pdf_unit.py", "from": ".seed/files/test_pdf_unit.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T03:55:00Z",
+      "message": "test: cover paper upsert dedupe by DOI and title+year",
+      "ops": [
+        { "op": "write", "path": "tests/test_db_unit.py", "from": ".seed/files/test_db_unit.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T04:40:00Z",
+      "message": "feat: add cache_clear to the HTTP cache layer",
+      "ops": [
+        { "op": "append", "path": "iar/http.py", "from": ".seed/files/http_clear.frag" }
+      ]
+    },
+    {
+      "date": "2026-12-13T05:20:00Z",
+      "message": "test: cover cache_clear on a populated cache",
+      "ops": [
+        { "op": "write", "path": "tests/test_http_clear.py", "from": ".seed/files/test_http_clear.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T06:05:00Z",
+      "message": "feat: parse Retry-After as seconds or HTTP-date",
+      "ops": [
+        { "op": "append", "path": "iar/http.py", "from": ".seed/files/http_retry_after.frag" },
+        { "op": "replace", "path": "iar/http.py", "src": ".seed/files/http_retry_wait.old", "dst": ".seed/files/http_retry_wait.new" }
+      ]
+    },
+    {
+      "date": "2026-12-13T06:50:00Z",
+      "message": "test: cover Retry-After parsing for seconds and dates",
+      "ops": [
+        { "op": "write", "path": "tests/test_http_retry_after.py", "from": ".seed/files/test_http_retry_after.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T07:35:00Z",
+      "message": "feat: add atomic_write_text helper for generated files",
+      "ops": [
+        { "op": "write", "path": "iar/fileio.py", "from": ".seed/files/fileio.py" },
+        { "op": "write", "path": "tests/test_fileio.py", "from": ".seed/files/test_fileio.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T08:20:00Z",
+      "message": "feat: write extracted PDF text atomically",
+      "ops": [
+        { "op": "replace", "path": "iar/pdf.py", "src": ".seed/files/pdf_import.old", "dst": ".seed/files/pdf_import.new" },
+        { "op": "replace", "path": "iar/pdf.py", "src": ".seed/files/pdf_write.old", "dst": ".seed/files/pdf_write.new" }
+      ]
+    },
+    {
+      "date": "2026-12-13T09:05:00Z",
+      "message": "test: cover extract_pages writing the text file atomically",
+      "ops": [
+        { "op": "write", "path": "tests/test_pdf_atomic.py", "from": ".seed/files/test_pdf_atomic.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T09:50:00Z",
+      "message": "feat: bound the HTTP cache with cache_prune",
+      "ops": [
+        { "op": "append", "path": "iar/http.py", "from": ".seed/files/http_prune.frag" }
+      ]
+    },
+    {
+      "date": "2026-12-13T10:35:00Z",
+      "message": "test: cover cache_prune keeping the newest entries",
+      "ops": [
+        { "op": "write", "path": "tests/test_http_prune.py", "from": ".seed/files/test_http_prune.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T11:20:00Z",
+      "message": "feat: skip caching responses larger than IAR_HTTP_CACHE_MAX_BYTES",
+      "ops": [
+        { "op": "replace", "path": "iar/config.py", "src": ".seed/files/cfg_maxbody.old", "dst": ".seed/files/cfg_maxbody.new" },
+        { "op": "replace", "path": "iar/http.py", "src": ".seed/files/http_put.old", "dst": ".seed/files/http_put.new" }
+      ]
+    },
+    {
+      "date": "2026-12-13T12:05:00Z",
+      "message": "test: cover oversized bodies being left out of the cache",
+      "ops": [
+        { "op": "write", "path": "tests/test_http_maxbody.py", "from": ".seed/files/test_http_maxbody.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T12:50:00Z",
+      "message": "test: cover cache_get ignoring expired rows",
+      "ops": [
+        { "op": "write", "path": "tests/test_http_expiry.py", "from": ".seed/files/test_http_expiry.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T13:35:00Z",
+      "message": "test: cover cache_put/cache_get round trip",
+      "ops": [
+        { "op": "write", "path": "tests/test_http_roundtrip.py", "from": ".seed/files/test_http_roundtrip.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T14:20:00Z",
+      "message": "test: cover CACHE_VERSION in the cache key",
+      "ops": [
+        { "op": "write", "path": "tests/test_http_version.py", "from": ".seed/files/test_http_version.py" }
+      ]
+    },
+    {
+      "date": "2026-12-13T15:00:00Z",
+      "message": "docs: testing section in README and STATUS update",
+      "ops": [
+        { "op": "replace", "path": "README.md", "src": ".seed/files/readme_testing.old", "dst": ".seed/files/readme_testing.new" },
+        { "op": "append", "path": "STATUS.md", "from": ".seed/files/status_append.frag" }
+      ]
+    },
+    {
+      "date": "2026-12-14T03:15:00Z",
+      "message": "feat: add db.stats row-count summary",
+      "ops": [
+        { "op": "append", "path": "iar/db.py", "from": ".seed/files/db_stats.frag" }
+      ]
+    },
+    {
+      "date": "2026-12-14T05:00:00Z",
+      "message": "test: cover db.stats table counts",
+      "ops": [
+        { "op": "write", "path": "tests/test_db_stats.py", "from": ".seed/files/test_db_stats.py" }
+      ]
+    },
+    {
+      "date": "2026-12-14T06:45:00Z",
+      "message": "docs: add offline testing guide",
+      "ops": [
+        { "op": "write", "path": "docs/TESTING.md", "from": ".seed/files/TESTING.md" }
+      ]
+    },
+    {
+      "date": "2026-12-14T08:30:00Z",
+      "message": "docs: document IAR_HTTP_CACHE_MAX_BYTES",
+      "ops": [
+        { "op": "replace", "path": "README.md", "src": ".seed/files/readme_config.old", "dst": ".seed/files/readme_config.new" }
+      ]
+    },
+    {
+      "date": "2026-12-14T10:15:00Z",
+      "message": "test: cover norm_title folds and whitespace cleanup",
+      "ops": [
+        { "op": "write", "path": "tests/test_db_norm.py", "from": ".seed/files/test_db_norm.py" }
+      ]
+    }
+  ]
+}

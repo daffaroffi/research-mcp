@@ -1,0 +1,2 @@
+HTTP_CACHE_TTL = int(os.environ.get("IAR_HTTP_CACHE_TTL", str(15 * 60)))
+HTTP_CACHE_MAX_BODY = int(os.environ.get("IAR_HTTP_CACHE_MAX_BYTES", str(4 * 1024 * 1024)))

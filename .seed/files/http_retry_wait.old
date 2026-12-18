@@ -1,0 +1,2 @@
+                ra = r.headers.get("retry-after", "")
+                wait = float(ra) if ra.replace(".", "", 1).isdigit() else 2 ** attempt

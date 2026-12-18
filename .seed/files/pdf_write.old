@@ -1,0 +1,1 @@
+    txt_out.write_text("\n".join(f"=== [hal {r['page_number']}] ===\n{r['text']}" for r in rows), encoding="utf-8")
