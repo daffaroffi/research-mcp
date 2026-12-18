@@ -68,7 +68,13 @@ def main():
     if plan.get("test_cmd"):
         run("sh", "-c", plan["test_cmd"])
     run("git", "rm", "-r", "--quiet", ".seed", ".github/workflows/seed-history.yml")
-    run("git", "commit", "-m", "chore: remove history seeder")
+    ident = {
+        "GIT_AUTHOR_NAME": author["name"],
+        "GIT_AUTHOR_EMAIL": author["email"],
+        "GIT_COMMITTER_NAME": author["name"],
+        "GIT_COMMITTER_EMAIL": author["email"],
+    }
+    run("git", "commit", "-m", "chore: remove history seeder", env=ident)
     run("git", "push", "origin", plan.get("branch", "main"))
     print(f"seeded {len(plan['commits'])} commits to {plan.get('branch', 'main')}")
 
