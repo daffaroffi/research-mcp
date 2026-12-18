@@ -1,1 +1,0 @@
-HTTP_CACHE_TTL = int(os.environ.get("IAR_HTTP_CACHE_TTL", str(15 * 60)))

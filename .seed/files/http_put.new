@@ -1,5 +1,0 @@
-def cache_put(key: str, url: str, status: int, headers: dict, body: bytes) -> None:
-    if not cfg.HTTP_CACHE_ENABLED:
-        return
-    if len(body) > cfg.HTTP_CACHE_MAX_BODY:
-        return

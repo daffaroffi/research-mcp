@@ -1,2 +1,0 @@
-| `IAR_HTTP_CACHE_TTL` | `900` | detik, TTL default per host |
-| `IAR_HTTP_CACHE_MAX_BYTES` | `4194304` | body lebih besar dari ini tidak di-cache |
